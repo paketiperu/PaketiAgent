@@ -34,6 +34,9 @@ webhookRouter.get('/webhook/meta', (req: Request, res: Response) => {
 webhookRouter.post('/webhook/meta', async (req: Request, res: Response): Promise<void> => {
     const body = req.body;
 
+    console.log('--- Incoming Webhook ---');
+    console.log(JSON.stringify(body, null, 2));
+
     if (body.object) {
         // Very simplified example of handling an incoming webhook text message from Meta
         // The exact payload structure depends on whether it's WA, Messenger, or IG.
